@@ -13,6 +13,9 @@
    TYPE: Audiowide for the TWIN-LOG title and pair names, Paperlogy for Korean text
    LAYOUT: covers on a turning wheel first, then the open book centered */
 @import url('https://fonts.googleapis.com/css2?family=Audiowide&display=swap');
+@font-face{font-family:JalnanGothic;src:url(fonts/JalnanGothic.woff) format('woff');font-display:swap}
+@font-face{font-family:Angduk;src:local('116angduk_honesty1.5'),local('116angduk_honesty'),local('116angduk_honesty Regular');font-display:swap}
+@font-face{font-family:GalmuriMono9;src:url(fonts/GalmuriMono9.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Paperlogy;src:url(fonts/Paperlogy-4Regular.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:Paperlogy;src:url(fonts/Paperlogy-7Bold.woff2) format('woff2');font-weight:700;font-display:swap}
 :root{color-scheme:light dark;--desk:light-dark(#f4e7dc,#241c18);--ink:light-dark(#2a211d,#f3e9e1);--soft:light-dark(#00000014,#ffffff1a);--acc:#ec6a1e}
@@ -38,17 +41,15 @@ h1 small{font-size:.5em;color:var(--acc)}
 .view.fade{opacity:0;filter:blur(6px)}
 .wheel{position:relative;flex:1;min-height:420px;overflow:hidden;touch-action:pan-y}
 .rotor{position:absolute;width:0;height:0;transition:transform .8s cubic-bezier(.3,.1,.2,1)}
-.cv{position:absolute;border:0;padding:0;background:#fff center/cover no-repeat;border-radius:3px 8px 8px 3px;box-shadow:0 14px 30px #0004,inset 6px 0 8px -4px #0003;transition:filter .6s}
-.rotor.spinning .cv{transition:filter .6s,opacity .6s}
+.cv{position:absolute;border:0;padding:0;background:#fff center/cover no-repeat;border-radius:3px 8px 8px 3px;box-shadow:0 14px 30px #0004,inset 6px 0 8px -4px #0003;transition:filter .6s,opacity .6s}
 .cv.side{filter:saturate(.75) brightness(.92)}
 .cv.off{opacity:0;pointer-events:none}
-.cv .cr{position:absolute;left:-9%;top:1%;bottom:1%;width:15%;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.cv .cr{position:absolute;left:-7%;top:1%;bottom:1%;width:15%;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
 .cv .cr i{height:calc(100% / 34 * .5);flex:none;border-radius:99px;background:linear-gradient(180deg,var(--k1),var(--k2) 45%,var(--k1b) 60%,var(--k3));box-shadow:0 2px 3px #0005}
-.cv :is(.cr,.ch) i:is(:first-child,:last-child){visibility:hidden}
 .cv:focus-visible{outline:4px solid var(--acc);outline-offset:4px}
 .cap{position:absolute;left:0;right:0;text-align:center;pointer-events:none}
-.cap b{display:block;font:400 clamp(20px,3vw,28px) Audiowide,sans-serif;color:var(--acc);transition:color .6s}
-.cap span{font-size:14px;opacity:.7}
+.cap b{display:block;font:400 clamp(29px,4.8vw,45px)/1.1 Audiowide,sans-serif;color:var(--acc);transition:color .6s}
+.cap span{font-size:21px;opacity:.7}
 .wbar{display:flex;justify-content:center;gap:14px;padding:0 16px 24px}
 </style>
 <header>
@@ -57,13 +58,14 @@ h1 small{font-size:.5em;color:var(--acc)}
 </header>
 
 <style>
-.stage{margin-top:auto;display:grid;place-items:center;padding:10px 12px 8px;perspective:2600px}
-.book{position:relative;transition:transform .34s cubic-bezier(.4,.1,.2,1),opacity .45s ease,filter .45s ease}
+.pgn{margin-top:auto;text-align:center;font:700 16px Paperlogy,sans-serif;opacity:.75;padding-top:6px;margin-bottom:22px}
+.stage{display:grid;place-items:center;padding:10px 12px 8px;perspective:2600px}
+.book{position:relative;transition:transform .7s cubic-bezier(.4,.1,.2,1),opacity .45s ease,filter .45s ease}
 .book.fade{opacity:0;filter:blur(6px)}
 .half{position:absolute;top:0;width:50%;height:100%}
 .half.l{left:0}.half.r{right:0}
 .book{--gap:2.7%}
-.sheet{position:absolute;top:0;left:calc(50% + var(--gap) / 2);width:calc(50% - var(--gap) / 2);height:100%;transform-style:preserve-3d;transform-origin:calc(var(--gap) * -.5 * 100 / (50 - 1.35)) 50%}
+.sheet{position:absolute;top:0;left:calc(50% + var(--gap) / 2);width:calc(50% - var(--gap) / 2);height:100%;transform-style:preserve-3d;transform-origin:calc(var(--gap) * -.5 * 100 / (50 - 1.35)) 50%;transition:transform .9s cubic-bezier(.3,.1,.2,1)}
 .sheet.flipped{transform:rotateY(-180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff center/cover no-repeat;overflow:hidden}
 .face.front{border-radius:2px 6px 6px 2px;box-shadow:2px 3px 10px #0003}
@@ -73,22 +75,18 @@ h1 small{font-size:.5em;color:var(--acc)}
 .face.back::after{background:linear-gradient(270deg,#0002,#0000 7%)}
 .holes{position:absolute;top:4%;bottom:4%;width:3.2%;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;z-index:2}
 .face.front .holes{left:2.2%}.face.back .holes{right:2.2%}
-.holes i{height:calc(100% / 34 * .68);aspect-ratio:1;align-self:center;flex:none;border-radius:50%}
-.cv .ch{position:absolute;left:4.6%;top:1%;bottom:1%;width:3.2%;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
-.cv .ch i{height:calc(100% / 34 * .68);aspect-ratio:1;align-self:center;flex:none;border-radius:50%}
-.holes i,.cv .ch i{background:#252126;background:color-mix(in srgb,#252126 82%,var(--paper-accent,var(--acc)));box-shadow:inset 1.5px 1.5px 2px #0008,0 1px 0 #fff8}
+.holes i{height:calc(100% / 34 * .68);aspect-ratio:1;align-self:center;flex:none;border-radius:50%;background:#2a1f1a;box-shadow:inset 1.5px 1.5px 2px #000a,0 1px 0 #fff8}
+.cv .ch{position:absolute;left:6.6%;top:1%;bottom:1%;width:3.2%;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.cv .ch i{height:calc(100% / 34 * .68);aspect-ratio:1;align-self:center;flex:none;border-radius:50%;background:#2a1f1a;box-shadow:inset 1.5px 1.5px 2px #000a,0 1px 0 #fff8}
+.cv :is(.cr,.ch) i:is(:first-child,:last-child){visibility:hidden}
 .rings{position:absolute;left:50%;top:4%;bottom:4%;width:7%;margin-left:-3.5%;display:flex;flex-direction:column;justify-content:space-between;z-index:400;pointer-events:none;transform:translateZ(60px)}
 .rings i{height:calc(100% / 34 * .5);flex:none;border-radius:99px;background:linear-gradient(180deg,var(--k1),var(--k2) 45%,var(--k1b) 60%,var(--k3));box-shadow:0 2px 3px #0005}
+.tab{position:absolute;left:100%;width:12%;height:25.5%;transform-style:preserve-3d;cursor:pointer;z-index:3}
+.tab b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--tabc,#ff6b0a);color:var(--tabk,#fff);font:400 calc(1em * var(--tsz,1))/var(--tlh,1.1) var(--tff,GalmuriMono9),Paperlogy,sans-serif;letter-spacing:.143em;writing-mode:vertical-rl;text-orientation:upright;white-space:nowrap;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:0 .9em .9em 0;box-shadow:2px 2px 5px #0002}
+.tab b.bk{transform:rotateY(180deg);border-radius:.9em 0 0 .9em}
+.cv .tab{pointer-events:none}.cv .tab b{font-size:calc(var(--cfs) * var(--tsz,1))}
 .hit{position:absolute;top:0;bottom:0;width:50%;z-index:500;border:0;background:none;padding:0}
-.hit{touch-action:none}
 .hit.l{left:0;cursor:w-resize}.hit.r{right:0;cursor:e-resize}
-.turn-shadow{position:absolute;inset:0;z-index:299;pointer-events:none;background:linear-gradient(90deg,transparent 34%,#2a1b16 50%,transparent 66%);mix-blend-mode:multiply}
-.turn-sheet{position:absolute;inset:0;z-index:300;pointer-events:none;perspective:3400px;perspective-origin:50% 50%}
-.turn-strip{position:absolute;top:0;height:100%;transform-origin:left center;transform-style:preserve-3d}
-.turn-surface{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden}
-.turn-surface.back{transform:rotateY(180deg)}
-.turn-surface .face{inset:0 auto 0 0;transform:none;box-shadow:none;backface-visibility:visible}
-.turn-surface::after{content:"";position:absolute;inset:0;background:var(--light,transparent);pointer-events:none}
 .hit:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
 </style>
 <section class="view" id="pick" aria-label="책 고르기">
@@ -96,57 +94,59 @@ h1 small{font-size:.5em;color:var(--acc)}
   <div class="wbar"><button class="nav" id="wl" aria-label="이전 책">‹</button><button class="nav" id="wr" aria-label="다음 책">›</button></div>
 </section>
 <section class="view" id="reader" hidden>
+<p class="pgn" id="pgn" aria-live="polite">표지</p>
 <main class="stage" id="stage">
   <div class="book" id="book" aria-live="polite"></div>
 </main>
 
 <style>
-.bar{display:flex;align-items:center;justify-content:center;gap:14px;padding:6px 16px 26px}
+.bar{display:flex;align-items:center;justify-content:center;gap:14px;padding:32px 16px 26px}
 .nav{width:48px;height:48px;border-radius:50%;border:0;background:var(--soft);font-size:22px;line-height:1}
 .nav:disabled{opacity:.3;cursor:default}
 .nav:focus-visible{outline:3px solid var(--acc)}
-.count{font:700 18px Paperlogy,sans-serif;min-width:96px;text-align:center}
+.count{font:700 18px Paperlogy,sans-serif;min-width:96px;min-height:44px;text-align:center;border:0;background:none;border-radius:999px;padding:0 16px}
+.count.jmp{font:400 calc(17px * var(--tsz,1))/1 var(--tff,GalmuriMono9),Paperlogy,sans-serif;letter-spacing:.08em;background:var(--tabc,#ff6b0a);color:#fff;cursor:pointer}
+.count:disabled{cursor:default}
 .hint{font-size:13px;opacity:.65;text-align:center;margin:-16px 0 20px;margin-bottom:auto;padding-bottom:20px}
 </style>
 <div class="bar">
   <button class="nav" id="prev" aria-label="이전 장">‹</button>
-  <span class="count" id="count">표지</span>
+  <button class="count" id="count" disabled>표지</button>
   <button class="nav" id="next" aria-label="다음 장">›</button>
 </div>
-<p class="hint">페이지 모서리를 끌거나, 페이지를 클릭하거나, 방향키를 눌러 넘겨보세요</p>
+<p class="hint">페이지를 클릭하거나 스와이프, 방향키로 넘길 수 있습니다</p>
 </section>
 
 <script>
 {
 const BOOKS=[
-  {id:'a',name:'PAIR A',n:34,desk:['#f6dccb','#2b1d16'],acc:'#ec6a1e',coil:'#6a4430'},
-  {id:'b',name:'PAIR B',n:34,desk:['#eef3c4','#18222c'],acc:'#4a90d0',coil:'#f0cf1c'},
-  {id:'c',name:'PAIR C',n:32,desk:['#fbdbe8','#26171e'],acc:'#ef5fa4',coil:'#e5579a'}
+  {id:'a',name:'PAIR A',n:34,tabs:[{p:9,t:'캐릭터 테스트',y:7.5},{p:15,t:'데일리 스토리',y:37.5},{p:25,t:'우리의 로그',y:67}],tc:'#ff6b0a',tf:'GalmuriMono9',tsz:1,tlh:1.1,desk:['#f6dccb','#2b1d16'],acc:'#ec6a1e',coil:'#6a4430'},
+  {id:'b',name:'PAIR B',n:34,tabs:[{p:9,t:'캐릭터 테스트',y:7.5},{p:15,t:'데일리 스토리',y:37.5,c:'#FFF95A',k:'#3f8fdc'},{p:25,t:'우리의 로그',y:67}],tc:'#3f8fdc',tf:'JalnanGothic',tsz:1,tlh:1.1,desk:['#eef3c4','#18222c'],acc:'#4a90d0',coil:'#f0cf1c'},
+  {id:'c',name:'PAIR C',n:32,tabs:[{p:9,t:'캐릭터 테스트',y:7.5},{p:15,t:'데일리 스토리',y:37.5},{p:25,t:'우리의 로그',y:67}],tc:'#ee4f9b',tf:'Angduk',tsz:18/15.8,tlh:1,desk:['#fbdbe8','#26171e'],acc:'#ef5fa4',coil:'#e5579a'}
 ];
 const src=(b,i)=>`img/${b.id}/${String(i).padStart(2,'0')}.jpg`;
 function shade(h,a){const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=v=>Math.round(a>0?v+(255-v)*a:v*(1+a));return `rgb(${f(r)},${f(g)},${f(b)})`}
+const tv=b=>`--tabc:${b.tc};--tff:${b.tf};--tsz:${b.tsz};--tlh:${b.tlh};`;
 const kv=c=>`--k1:${shade(c,.8)};--k1b:${shade(c,.55)};--k2:${shade(c,.15)};--k3:${shade(c,-.5)};`;
 
 const book=document.getElementById('book');
 const prev=document.getElementById('prev'),next=document.getElementById('next'),count=document.getElementById('count');
-let pos=0,sheets=[];
+let cur=BOOKS[0],pos=0,sheets=[];
 
 const pick=document.getElementById('pick'),reader=document.getElementById('reader'),wheel=document.getElementById('wheel'),rotor=document.getElementById('rotor');
 const back=document.getElementById('back'),cap=document.getElementById('cap'),capn=document.getElementById('capn');
-const logo=document.getElementById('logo');
 const STEP=40,SLOTS=9;let wp=0,mode='pick',busy=false;
 const mod=(n,m)=>((n%m)+m)%m;
-rotor.innerHTML=Array.from({length:SLOTS},(_,j)=>{const b=BOOKS[j%3];return `<button class="cv" data-j="${j}" aria-label="${b.name}" style="${kv(b.coil)}--paper-accent:${b.acc};background-image:url(${src(b,1)})"><span class="ch">${'<i></i>'.repeat(34)}</span><span class="cr">${'<i></i>'.repeat(34)}</span></button>`}).join('');
+rotor.innerHTML=Array.from({length:SLOTS},(_,j)=>{const b=BOOKS[j%3];return `<button class="cv" data-j="${j}" aria-label="${b.name}" style="${kv(b.coil)}${tv(b)}background-image:url(${src(b,1)})"><span class="ch">${'<i></i>'.repeat(34)}</span><span class="cr">${'<i></i>'.repeat(34)}</span>${(b.tabs||[]).map(t=>`<span class="tab" style="top:${t.y}%;${t.c?`--tabc:${t.c};--tabk:${t.k};`:''}"><b>${t.t}</b></span>`).join('')}</button>`}).join('');
 const cvs=[...rotor.children];
 function layout(){
   const W=wheel.clientWidth,H=wheel.clientHeight;
-  const w=Math.min(W*.3,(H-90)*.9/1.481),h=w*1.481,R=w*2.2,top=Math.max(20,(H-h-70)/2);
+  const w=Math.min(W*.3,(H-180)*.9/1.481),h=w*1.481,R=w*2.2,top=Math.max(150,(H-h+130)/2);
   rotor.style.left=W/2+'px';rotor.style.top=(top+R)+'px';
   cvs.forEach((c,j)=>{c.style.width=w+'px';c.style.height=h+'px';c.style.left=-w/2+'px';c.style.top=-R+'px';c.style.transformOrigin=`50% ${R}px`;c.style.transform=`rotate(${j*STEP}deg)`});
-  cap.style.top=(top+h+16)+'px';
+  cap.style.top=(top-130)+'px';rotor.style.setProperty('--cfs',(h*.021)+'px');
 }
 function spin(d){
-  if(d!==0)rotor.classList.add('spinning');
   wp+=d;rotor.style.transform=`rotate(${-wp*STEP}deg)`;
   const ci=mod(wp,SLOTS);
   cvs.forEach((c,j)=>{let o=mod(j-ci,SLOTS);if(o>SLOTS/2)o-=SLOTS;c.classList.toggle('side',o!==0);c.classList.toggle('off',Math.abs(o)>1);c.style.zIndex=o===0?3:1;c.tabIndex=o===0?0:-1});
@@ -157,13 +157,12 @@ function theme(b){
   document.body.style.background=b.desk[dk?1:0];
   document.documentElement.style.setProperty('--acc',b.acc);
   document.documentElement.style.setProperty('--desk',b.desk[dk?1:0]);
-  document.documentElement.style.cssText+=';'+kv(b.coil);
+  document.documentElement.style.cssText+=';'+kv(b.coil)+tv(b);
   document.getElementById('pair').textContent=b.name;capn.textContent=b.name;
 }
+const logo=document.getElementById('logo');
 function show(m){
-  if(busy)return;
-  if(m==='pick')pendingTurns.length=0;
-  busy=true;const from=m==='read'?pick:reader,to=m==='read'?reader:pick;
+  if(busy)return;busy=true;const from=m==='read'?pick:reader,to=m==='read'?reader:pick;
   from.classList.add('fade');
   setTimeout(()=>{from.hidden=true;to.hidden=false;to.classList.add('fade');mode=m;back.hidden=m!=='read';
     logo.disabled=m!=='read';
@@ -184,54 +183,34 @@ const holes='<span class="holes">'+'<i></i>'.repeat(28)+'</span>';
 const rings='<div class="rings">'+'<i></i>'.repeat(28)+'</div>';
 
 function size(){
-  const W=Math.min(innerWidth-24,1240),H=Math.max(260,innerHeight-230);
-  const ar=798/1182;let h=Math.min(H,W/(2*ar));
+  const W=Math.min(innerWidth-24,1240),H=Math.max(260,innerHeight-312);
+  const ar=798/1182;let h=Math.min(H,W/(2.3*ar));
+  book.style.fontSize=(h*.021)+'px';
   book.style.width=(h*ar*2)+'px';book.style.height=h+'px';
 }
 addEventListener('resize',size);
 
-const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
-const imageCache=new Map();
-const pendingTurns=[];
-let activeTurn=null,draining=false,readerSession=0;
-
 function open(b){
-  readerSession++;
-  pendingTurns.length=0;
-  activeTurn=null;
-  pos=0;
+  cur=b;pos=0;
   theme(b);
   const N=Math.ceil(b.n/2);let h='';
   for(let s=0;s<N;s++){
     const f=s*2+1,bk=s*2+2;
-    h+=`<div class="sheet" style="z-index:${N-s}"><div class="face front" data-src="${src(b,f)}">${holes}</div>`+
+    const tb=(b.tabs||[]).find(t=>t.p===f);
+    h+=`<div class="sheet" style="z-index:${N-s}"><div class="face front" data-src="${src(b,f)}">${holes}</div>`+(tb?`<div class="tab" data-s="${s}" style="top:${tb.y}%;${tb.c?`--tabc:${tb.c};--tabk:${tb.k};`:''}" role="button" aria-label="${tb.t}로 이동"><b>${tb.t}</b><b class="bk">${tb.t}</b></div>`:'')+
        (bk<=b.n?`<div class="face back" data-src="${src(b,bk)}">${holes}</div>`:'')+`</div>`;
   }
   book.innerHTML=h+rings+'<button class="hit l" aria-label="이전 장"></button><button class="hit r" aria-label="다음 장"></button>';
   sheets=[...book.querySelectorAll('.sheet')];
-  bindPageInput(book.querySelector('.hit.l'),-1);
-  bindPageInput(book.querySelector('.hit.r'),1);
+  book.querySelectorAll('.tab').forEach(t=>t.onclick=()=>jump(+t.dataset.s));
+  book.querySelector('.hit.l').onclick=()=>go(-1);
+  book.querySelector('.hit.r').onclick=()=>go(1);
   size();render();
 }
 
 function load(i){
-  const ready=[];
-  for(let k=i-2;k<=i+2;k++){
-    const sheet=sheets[k];
-    if(!sheet)continue;
-    for(const face of sheet.children){
-      const url=face.dataset.src;
-      if(!imageCache.has(url)){
-        const image=new Image();
-        image.src=url;
-        imageCache.set(url,{image,ready:image.decode().catch(()=>{})});
-      }
-      const entry=imageCache.get(url);
-      if(!face.style.backgroundImage)face.style.backgroundImage=`url(${url})`;
-      if(k===i-1||k===i)ready.push(entry.ready);
-    }
-  }
-  return Promise.all(ready);
+  [i-1,i,i+1,i+2].forEach(k=>{const s=sheets[k];if(!s)return;
+    s.querySelectorAll('.face').forEach(f=>{if(f.dataset.src&&!f.style.backgroundImage)f.style.backgroundImage=`url(${f.dataset.src})`})});
 }
 
 function render(){
@@ -244,159 +223,40 @@ function render(){
   const W=parseFloat(book.style.width)||0;
   book.style.transform=pos===0?`translateX(-${W/4}px)`:pos===N?`translateX(${W/4}px)`:'none';
   prev.disabled=pos===0;next.disabled=pos===N;
-  count.textContent=pos===0?'표지':pos===N?'뒷표지':`${pos} / ${N-1}`;
+  label();
 }
 
-function startTurn(direction){
-  const target=pos+direction;
-  if(activeTurn||target<0||target>sheets.length)return;
-  const sheet=sheets[direction>0?pos:target];
-  const paperWidth=parseFloat(getComputedStyle(sheet).width);
-  if(!paperWidth)return;
-  const gap=book.clientWidth/2-paperWidth;
-  const stripCount=24;
-  const stripWidth=paperWidth/stripCount;
-  const overlay=document.createElement('div');
-  overlay.className='turn-sheet';
-  overlay.setAttribute('aria-hidden','true');
-  const shadow=document.createElement('div');
-  shadow.className='turn-shadow';
-  shadow.setAttribute('aria-hidden','true');
-  const strips=[];
-  for(let i=0;i<stripCount;i++){
-    const strip=document.createElement('div');
-    strip.className='turn-strip';
-    strip.style.left='50%';
-    strip.style.width=`${stripWidth+.35}px`;
-    for(const [faceIndex,face] of Array.from(sheet.children).entries()){
-      const surface=document.createElement('div');
-      surface.className=faceIndex===0?'turn-surface':'turn-surface back';
-      const art=face.cloneNode(true);
-      if(i>1)art.querySelector('.holes')?.remove();
-      art.style.width=`${paperWidth}px`;
-      art.style.left=`${-(faceIndex===0?i:stripCount-1-i)*stripWidth}px`;
-      surface.append(art);
-      strip.append(surface);
-    }
-    overlay.append(strip);
-    strips.push(strip);
-  }
-  book.append(shadow,overlay);
-  sheet.style.visibility='hidden';
-  activeTurn={direction,target,sheet,overlay,shadow,strips,stripWidth,gap,progress:0};
-  paintTurn(activeTurn,0);
-  return activeTurn;
+function go(d,raw){
+  const np=Math.max(0,Math.min(sheets.length,pos+d));if(np===pos)return;
+  const s=sheets[d>0?pos:np];s.style.zIndex=300;
+  pos=np;
+  s.classList.toggle('flipped',d>0);
+  const N=sheets.length;
+  setTimeout(()=>{s.style.zIndex=d>0?(sheets.indexOf(s)+1):(N-sheets.indexOf(s))},900);
+  sheets.forEach((x,i)=>{if(x!==s){x.classList.toggle('flipped',i<pos);x.style.zIndex=i<pos?i+1:N-i}});
+  load(pos);
+  const W=parseFloat(book.style.width)||0;
+  book.style.transform=pos===0?`translateX(-${W/4}px)`:pos===N?`translateX(${W/4}px)`:'none';
+  prev.disabled=pos===0;next.disabled=pos===N;
+  label();
 }
 
-function paintTurn(turn,progress){
-  turn.progress=progress;
-  const phase=turn.direction>0?progress:1-progress;
-  const lift=Math.sin(Math.PI*phase);
-  const baseAngle=-Math.PI*phase;
-  let x=turn.gap*Math.cos(baseAngle);
-  let z=-turn.gap*Math.sin(baseAngle);
-  for(const [i,strip] of turn.strips.entries()){
-    const across=(i+.5)/turn.strips.length;
-    const angle=baseAngle+.34*lift*(across-.5);
-    strip.style.transform=`translate3d(${x}px,0,${z}px) rotateY(${angle}rad)`;
-    const light=Math.sin(angle+.65)*lift;
-    strip.firstElementChild.style.setProperty('--light',light<0
-      ?`rgba(43,28,19,${-light*.27})`:`rgba(255,248,231,${light*.26})`);
-    const backSurface=strip.children[1];
-    if(backSurface)backSurface.style.setProperty('--light',light>0
-      ?`rgba(43,28,19,${light*.27})`:`rgba(255,248,231,${-light*.26})`);
-    x+=turn.stripWidth*Math.cos(angle);
-    z-=turn.stripWidth*Math.sin(angle);
-  }
-  turn.shadow.style.opacity=lift*.22;
+function label(){
+  const N=sheets.length,nx=(cur.tabs||[]).find(t=>(t.p-1)/2>pos);
+  document.getElementById('pgn').textContent=pos===0?'표지':pos===N?'뒷표지':`${pos} / ${N-1}`;
+  count.style.background=nx&&nx.c?nx.c:'';count.style.color=nx&&nx.k?nx.k:'';
+  count.classList.toggle('jmp',!!nx);count.disabled=!nx;count.style.visibility=nx?'visible':'hidden';
+  count.textContent=nx?nx.t:'';count.setAttribute('aria-label',nx?nx.t+'로 이동':'');
 }
-
-function settleTurn(turn,commit){
-  const start=turn.progress;
-  const end=commit?1:0;
-  const duration=reducedMotion.matches?0:Math.max(85,360*Math.abs(end-start))*(pendingTurns.length ? .72 : 1);
-  return new Promise(resolve=>{
-    const began=performance.now();
-    function frame(now){
-      if(activeTurn!==turn){resolve();return}
-      const t=duration?Math.min(Math.max((now-began)/duration,0),1):1;
-      paintTurn(turn,start+(end-start)*t*t*(3-2*t));
-      if(t<1){requestAnimationFrame(frame);return}
-      if(commit)pos=turn.target;
-      render();
-      turn.sheet.style.visibility='';
-      turn.overlay.remove();
-      turn.shadow.remove();
-      activeTurn=null;
-      resolve();
-    }
-    frame(began);
-  });
-}
-
-async function drainTurns(){
-  if(draining||activeTurn)return;
-  draining=true;
-  const session=readerSession;
-  try{
-    while(pendingTurns.length&&mode==='read'&&session===readerSession){
-      const direction=pendingTurns.shift();
-      const target=pos+direction;
-      if(target<0||target>sheets.length)continue;
-      await load(target);
-      if(session!==readerSession||mode!=='read')break;
-      const turn=startTurn(direction);
-      if(turn)await settleTurn(turn,true);
-    }
-  }finally{
-    draining=false;
-    if(pendingTurns.length&&mode==='read'&&session!==readerSession)void drainTurns();
-  }
-}
-
-function go(direction){
-  if(mode!=='read'||busy)return;
-  pendingTurns.push(direction);
-  void drainTurns();
-}
-
-function bindPageInput(hit,direction){
-  let drag=null;
-  hit.addEventListener('pointerdown',event=>{
-    if(!event.isPrimary||event.button!==0||activeTurn||draining)return;
-    const rect=hit.getBoundingClientRect();
-    const fromEdge=direction>0?rect.right-event.clientX:event.clientX-rect.left;
-    if(fromEdge>Math.min(100,rect.width*.3))return;
-    drag={id:event.pointerId,x:event.clientX,width:rect.width,turn:null};
-    hit.setPointerCapture(event.pointerId);
-  });
-  hit.addEventListener('pointermove',event=>{
-    if(!drag||event.pointerId!==drag.id)return;
-    const distance=(drag.x-event.clientX)*direction;
-    if(!drag.turn&&distance>5&&!draining)drag.turn=startTurn(direction);
-    if(drag.turn)paintTurn(drag.turn,Math.max(0,Math.min(1,distance/drag.width)));
-  });
-  let suppressClick=false;
-  function release(event,canCommit){
-    if(!drag||event.pointerId!==drag.id)return;
-    const turn=drag.turn;
-    drag=null;
-    if(!turn)return;
-    suppressClick=canCommit;
-    void settleTurn(turn,canCommit&&turn.progress>=.55).then(drainTurns);
-  }
-  hit.addEventListener('pointerup',event=>release(event,true));
-  hit.addEventListener('pointercancel',event=>release(event,false));
-  hit.addEventListener('lostpointercapture',event=>release(event,false));
-  hit.onclick=event=>{
-    if(event.detail&&suppressClick){suppressClick=false;return}
-    go(direction);
-  };
-  hit.addEventListener('pointerdown',()=>{suppressClick=false});
-}
-
+count.onclick=()=>{const nx=(cur.tabs||[]).find(t=>(t.p-1)/2>pos);if(nx)jump((nx.p-1)/2)};
+let jt=null;
+function jump(t){clearInterval(jt);if(pos===t)return;jt=setInterval(()=>{if(pos===t){clearInterval(jt);return}go(pos<t?1:-1,1)},140)}
 prev.onclick=()=>go(-1);next.onclick=()=>go(1);
 addEventListener('keydown',e=>{if(e.key==='Enter'&&mode==='pick'&&e.target===document.body)return show('read');const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;mode==='read'?go(d):spin(d);if(e.key==='Enter'&&mode==='pick')show('read')});
+let sx=null;
+book.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+book.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(dx<0?1:-1);sx=null});
+
 layout();spin(0);
 }
 </script>
